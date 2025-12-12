@@ -1,0 +1,14 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = require("express");
+const auth_1 = require("../middlewares/auth");
+const validate_1 = require("../middlewares/validate");
+const anotacao_controller_1 = require("../modules/anotacao/anotacao.controller");
+const anotacao_schemas_1 = require("../modules/anotacao/anotacao.schemas");
+const router = (0, express_1.Router)();
+router.get('/anotacoes', auth_1.auth, anotacao_controller_1.anotacaoController.list);
+router.post('/anotacoes', auth_1.auth, (0, validate_1.validate)(anotacao_schemas_1.createAnotacaoSchema), anotacao_controller_1.anotacaoController.create);
+router.get('/anotacoes/:id', auth_1.auth, (0, validate_1.validate)(anotacao_schemas_1.idParamSchema), anotacao_controller_1.anotacaoController.get);
+router.put('/anotacoes/:id', auth_1.auth, (0, validate_1.validate)(anotacao_schemas_1.updateAnotacaoSchema), anotacao_controller_1.anotacaoController.update);
+router.delete('/anotacoes/:id', auth_1.auth, (0, validate_1.validate)(anotacao_schemas_1.idParamSchema), anotacao_controller_1.anotacaoController.remove);
+exports.default = router;
